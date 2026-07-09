@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบประเมินการสอบสมรรถนะพยาบาลใหม่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #2B2438;
+    --muted: #8A8296;
+    --bg: #FFF8F0;
+    --card: #FFFFFF;
+    --line: #EFE6DD;
+
+    /* Brand gradient */
+    --grad-1: #FF6B6B;
+    --grad-2: #FFA94D;
+    --grad-3: #4C6EF5;
+
+    /* Section identity colors */
+    --c-general: #4C6EF5;
+    --c-general-bg: #EEF2FF;
+    --c-bls: #FF5C5C;
+    --c-bls-bg: #FFEFEF;
+    --c-osce: #3DAEDB;
+    --c-osce-bg: #E7F7FC;
+    --c-station: #9B6BFF;
+    --c-station-bg: #F3EDFF;
+    --c-common: #FFA23C;
+    --c-common-bg: #FFF3E2;
+    --c-notes: #2FBF8F;
+    --c-notes-bg: #E7FAF3;
+
+    /* Rating scale */
+    --r1: #FF6B6B;
+    --r2: #FFA94D;
+    --r3: #FFD43B;
+    --r4: #94D82D;
+    --r5: #2FBF8F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% 4%, rgba(76,110,245,0.06), transparent 40%),
+      radial-gradient(circle at 92% 10%, rgba(255,169,77,0.08), transparent 40%),
+      var(--bg);
+    font-family:'Sarabun',sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{
+    background:linear-gradient(120deg, var(--grad-1) 0%, var(--grad-2) 52%, var(--grad-3) 100%);
+    color:#fff;
+    padding:38px 20px 52px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute;
+    right:-50px; top:-70px;
+    width:240px; height:240px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.14);
+  }
+  .topbar::before{
+    content:"";
+    position:absolute;
+    left:-40px; bottom:-80px;
+    width:180px; height:180px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+  }
+  .eyebrow{
+    font-family:'Prompt',sans-serif;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#FFF3D6;
+    margin-bottom:10px;
+    position:relative;
+    font-weight:600;
+  }
+  .topbar h1{
+    font-family:'Prompt',sans-serif;
+    font-weight:700;
+    font-size:23px;
+    line-height:1.4;
+    margin:0 auto;
+    max-width:540px;
+    position:relative;
+    text-shadow:0 2px 10px rgba(0,0,0,0.12);
+  }
+  .wrap{
+    max-width:640px;
+    margin:-30px auto 60px;
+    padding:0 16px;
+    position:relative;
+  }
+  .card{
+    background:var(--card);
+    border-radius:18px;
+    padding:24px 20px;
+    margin-bottom:18px;
+    box-shadow:0 8px 24px rgba(43,36,56,0.07), 0 1px 2px rgba(43,36,56,0.04);
+    border:1px solid var(--line);
+  }
+  .intro{
+    font-size:14.5px;
+    color:var(--muted);
+    line-height:1.7;
+    background:linear-gradient(135deg, var(--c-general-bg), #fff);
+  }
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .section-num{
+    font-family:'Prompt',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:#fff;
+    background:linear-gradient(135deg, var(--grad-1), var(--grad-3));
+    border-radius:9px;
+    padding:4px 10px;
+    flex-shrink:0;
+  }
+  .section-title{
+    font-family:'Prompt',sans-serif;
+    font-weight:700;
+    font-size:17.5px;
+    color:var(--ink);
+  }
+  .section-sub{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Prompt',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 4px 0;
+    line-height:1.6;
+    padding:9px 12px;
+    border-radius:11px;
+  }
+  .section-sub .emoji{
+    font-size:17px;
+    line-height:1;
+  }
+  .sub-bls{ background:var(--c-bls-bg); color:#C0392B; }
+  .sub-osce{ background:var(--c-osce-bg); color:#1B6E96; }
+  .sub-station{ background:var(--c-station-bg); color:#6A3FD1; }
+  .sub-common{ background:var(--c-common-bg); color:#B36A00; }
+  .sub-note{
+    font-size:12.5px;
+    color:var(--muted);
+    margin:8px 4px 14px 4px;
+    line-height:1.6;
+  }
+  label.field-label{
+    display:block;
+    font-size:13.5px;
+    color:var(--muted);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  .field{
+    margin-bottom:16px;
+  }
+  input[type=text], input[type=date], textarea{
+    width:100%;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:11px 13px;
+    font-family:'Sarabun',sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    background:#FFFDFA;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=text]:focus, input[type=date]:focus, textarea:focus{
+    outline:none;
+    border-color:var(--c-general);
+    box-shadow:0 0 0 3px rgba(76,110,245,0.12);
+    background:#fff;
+  }
+  textarea{
+    resize:vertical;
+    min-height:70px;
+    line-height:1.6;
+  }
+  .row2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  @media (max-width:480px){
+    .row2{grid-template-columns:1fr;}
+  }
+  .chip-group{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    border:1.5px solid var(--line);
+    background:#fff;
+    border-radius:999px;
+    padding:9px 18px;
+    font-size:14px;
+    font-family:'Sarabun',sans-serif;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .15s;
+    color:var(--ink);
+  }
+  .chip:hover{ border-color:var(--c-general); transform:translateY(-1px); }
+  .chip.sel{
+    background:linear-gradient(135deg, var(--grad-1), var(--grad-3));
+    border-color:transparent;
+    color:#fff;
+    font-weight:700;
+    box-shadow:0 4px 12px rgba(76,110,245,0.28);
+  }
+  .item{
+    padding:16px 4px;
+    border-top:1px dashed var(--line);
+  }
+  .item:first-of-type{border-top:none; padding-top:6px;}
+  .item-text{
+    font-size:14.5px;
+    line-height:1.55;
+    margin-bottom:12px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .scale{
+    display:flex;
+    gap:6px;
+  }
+  .scale button{
+    flex:1;
+    border:1.5px solid var(--line);
+    background:#fff;
+    border-radius:12px;
+    padding:9px 2px 7px;
+    cursor:pointer;
+    font-family:'Sarabun',sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    transition:all .15s;
+  }
+  .scale button .dot{
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--line);
+    transition:all .15s;
+  }
+  .scale button .num{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--muted);
+  }
+  .scale button:hover{ border-color:var(--c-general); transform:translateY(-1px); }
+  .scale button.sel .dot{ transform:scale(1.3); }
+  .scale button.sel .num{ color:#fff; }
+  .scale button.sel{ color:#fff; border-color:transparent; box-shadow:0 4px 10px rgba(0,0,0,0.12); }
+  .scale button[data-v="1"].sel{ background:var(--r1); }
+  .scale button[data-v="2"].sel{ background:var(--r2); }
+  .scale button[data-v="3"].sel{ background:var(--r3); color:#5B4A00; }
+  .scale button[data-v="3"].sel .num{ color:#5B4A00; }
+  .scale button[data-v="4"].sel{ background:var(--r4); }
+  .scale button[data-v="5"].sel{ background:var(--r5); }
+  .scale button[data-v="1"].sel .dot,
+  .scale button[data-v="2"].sel .dot,
+  .scale button[data-v="4"].sel .dot,
+  .scale button[data-v="5"].sel .dot{ background:#fff; }
+  .scale button[data-v="3"].sel .dot{ background:#5B4A00; }
+  .scale-caption{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:6px;
+    padding:0 2px;
+  }
+  .submit-bar{
+    position:sticky;
+    bottom:0;
+    padding:14px 0 4px;
+  }
+  .btn-submit{
+    width:100%;
+    background:linear-gradient(120deg, var(--grad-1), var(--grad-2), var(--grad-3));
+    background-size:200% 100%;
+    color:#fff;
+    border:none;
+    border-radius:14px;
+    padding:17px;
+    font-family:'Prompt',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,107,107,0.28);
+    transition:background-position .3s, transform .1s;
+  }
+  .btn-submit:hover{ background-position:100% 0; }
+  .btn-submit:active{ transform:scale(0.99); }
+  .btn-submit:disabled{ background:#D9D3E0; box-shadow:none; cursor:not-allowed; }
+  .error-msg{
+    color:#E4483C;
+    font-size:12.5px;
+    margin-top:8px;
+    text-align:center;
+    display:none;
+    font-weight:600;
+  }
+  .error-msg.show{ display:block; }
+  .success-screen{
+    display:none;
+    text-align:center;
+    padding:60px 24px;
+  }
+  .success-screen.show{ display:block; }
+  .success-icon{
+    width:68px; height:68px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--c-notes-bg), #fff);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 20px;
+    box-shadow:0 6px 18px rgba(47,191,143,0.25);
+  }
+  .success-icon svg{ width:32px; height:32px; }
+  .success-screen h2{
+    font-family:'Prompt',sans-serif;
+    color:var(--ink);
+    font-size:19px;
+    margin:0 0 8px;
+    font-weight:700;
+  }
+  .success-screen p{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.7;
+  }
+  .form-content.hide{ display:none; }
+  .toast{
+    position:fixed;
+    bottom:20px; left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:#fff;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:13.5px;
+    opacity:0;
+    transition:all .25s;
+    pointer-events:none;
+    z-index:100;
+    white-space:nowrap;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="eyebrow">โครงการพัฒนาพยาบาลใหม่</div>
+  <h1>แบบประเมินการสอบสมรรถนะพยาบาลใหม่<br>Modified BLS · OSCE · Common Competency Test</h1>
+</div>
+
+<div class="wrap">
+
+  <div class="card intro">
+    แบบสอบถามนี้จัดทำขึ้นเพื่อรับฟังความคิดเห็นของท่านที่มีต่อการสอบวัดสมรรถนะ 3 ส่วน ได้แก่ Modified BLS, OSCE และ Common Competency Test เพื่อนำผลไปปรับปรุงการจัดสอบในครั้งต่อไป — ใช้เวลาประมาณ 3 นาที
+  </div>
+
+  <form id="surveyForm">
+    <div class="form-content" id="formContent">
+
+      <!-- ตอนที่ 1 -->
+      <div class="card">
+        <div class="section-head">
+          <span class="section-num">1</span>
+          <span class="section-title">ข้อมูลทั่วไป</span>
+        </div>
+        <div class="field" style="margin-top:16px;">
+          <label class="field-label">ตำแหน่ง *</label>
+          <div class="chip-group" id="roleChips">
+            <button type="button" class="chip" data-v="พยาบาล">พยาบาล</button>
+            <button type="button" class="chip" data-v="ผู้ช่วยพยาบาล">ผู้ช่วยพยาบาล</button>
+            <button type="button" class="chip" data-v="ธุรการ">ธุรการ</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="field-label">วันที่ตอบแบบสอบถาม *</label>
+            <input type="date" id="responseDate" required>
+          </div>
+          <div class="field">
+            <label class="field-label">หน่วยงาน/แผนกที่ปฏิบัติงาน</label>
+            <input type="text" id="department" placeholder="เช่น NICU, SNB, PICU">
+          </div>
+        </div>
+      </div>
+
+      <!-- ตอนที่ 2 -->
+      <div class="card">
+        <div class="section-head">
+          <span class="section-num">2</span>
+          <span class="section-title">การประเมินสมรรถนะสำหรับพยาบาลใหม่</span>
+        </div>
+
+        <div class="section-sub sub-bls"><span class="emoji">❤️</span>2.1 การสอบ Modified BLS</div>
+        <div id="blsItems"></div>
+
+        <div class="section-sub sub-osce" style="margin-top:14px;"><span class="emoji">🩺</span>2.2 การสอบ OSCE — ภาพรวม</div>
+        <div id="osceItems"></div>
+
+        <div class="section-sub sub-station" style="margin-top:14px;"><span class="emoji">🎯</span>2.3 การสอบ OSCE — ประเมินกรรมการประจำฐานสอบ</div>
+        <p class="sub-note">ให้คะแนนความชัดเจนและเป็นประโยชน์ของคำแนะนำ/Feedback จากกรรมการประจำฐานแต่ละหัวข้อ</p>
+        <div id="osceStationItems"></div>
+
+        <div class="section-sub sub-common" style="margin-top:14px;"><span class="emoji">📝</span>2.4 การสอบ Common Competency Test</div>
+        <div id="commonTestItems"></div>
+      </div>
+
+      <!-- ตอนที่ 3 -->
+      <div class="card">
+        <div class="section-head">
+          <span class="section-num">3</span>
+          <span class="section-title">ข้อเสนอแนะเพิ่มเติม</span>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="field-label">ข้อเสนอแนะสำหรับการสอบสมรรถนะครั้งต่อไป (ไม่บังคับ)</label>
+          <textarea id="fbOther" placeholder="พิมพ์ความคิดเห็น..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-bar">
+        <button type="submit" class="btn-submit" id="submitBtn">ส่งแบบสอบถาม</button>
+        <div class="error-msg" id="formError">กรุณากรอกข้อมูลและให้คะแนนทุกหัวข้อให้ครบถ้วน</div>
+      </div>
+
+    </div>
+  </form>
+
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 6L9 17L4 12" stroke="#2C7A7B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>ขอบคุณสำหรับความคิดเห็นของท่าน</h2>
+    <p>คำตอบของท่านได้ถูกบันทึกเรียบร้อยแล้ว<br>ทีมงานจะนำไปใช้ปรับปรุงการจัดสอบในครั้งต่อไป</p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== CONFIG ===================== */
+// วางลิงก์ Web App ที่ได้จากการ Deploy Google Apps Script ตรงนี้
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBzBqy4eERdfWnlkQYYOKfGLDFlAVuKUB_Zl3e3j0UyJxa4RZN0XaaQG3iVKHtLQEJUA/exec";
+/* ==================================================== */
+
+const blsItems = [
+  "ความชัดเจนของขั้นตอนและเกณฑ์การสอบ Modified BLS",
+  "ความเหมาะสมของระยะเวลาที่ใช้ในการสอบ",
+  "คำแนะนำ/Feedback จากกรรมการมีประโยชน์ต่อการพัฒนาทักษะ",
+  "ความเหมาะสมของอุปกรณ์ที่ใช้ในการฝึกและสอบ (หุ่นฝึก CPR, AED จำลอง)",
+];
+const osceItems = [
+  "ความชัดเจนของเนื้อหา/ทักษะที่ใช้ในการฝึกอบรมก่อนการประเมิน",
+  "ความเพียงพอของเวลาในการฝึกปฏิบัติก่อนการประเมิน",
+  "คำแนะนำและข้อเสนอแนะจากวิทยากรมีประโยชน์ต่อการพัฒนาตนเอง",
+  "ความเหมาะสมของอุปกรณ์ที่ใช้ในการฝึกและการประเมิน OSCE",
+  "บรรยากาศในการประเมินเหมาะสม ไม่สร้างความกดดันจนเกินไป",
+];
+const osceStationItems = [
+  "การดูดเสมหะจากทางเดินหายใจส่วนต้น (Oral and Nasal Suctioning)",
+  "การบริหารเลือดและส่วนประกอบของเลือดทางหลอดเลือดดำ (Blood Transfusion)",
+  "การบริหารยาฉีดเข้ากล้ามเนื้อ ใต้ผิวหนัง และเข้าชั้นผิวหนัง (IM/SC/ID Injection)",
+  "การให้สารน้ำและยาทางหลอดเลือดดำ และการใช้เครื่องควบคุมอัตราการไหล",
+  "การปฏิบัติการพยาบาลด้วยเทคนิคปลอดเชื้อและการเปิดชุดปราศจากเชื้อ",
+  "การใส่และถอดสายให้อาหารทางจมูก (Nasogastric Tube)",
+  "การเปิดเส้นหลอดเลือดดำส่วนปลาย (Peripheral IV Cannulation)",
+  "การเจาะเก็บตัวอย่างเลือดเพื่อการตรวจทางห้องปฏิบัติการ (Venipuncture)",
+];
+const commonTestItems = [
+  "ความชัดเจนของเนื้อหาข้อสอบ (Pain, Wound Care, Infection Control, Medication Administration)",
+  "ความเหมาะสมของรูปแบบการสอบ (ระบบออนไลน์)",
+  "ความเพียงพอของเวลาในการทำแบบทดสอบ",
+  "ความชัดเจนของคำชี้แจงและขั้นตอนก่อนการทดสอบ",
+];
+
+const scaleLabels = { min: "น้อยที่สุด", max: "มากที่สุด" };
+const responses = {}; // key -> value
+let selectedRole = "";
+
+function buildItems(containerId, items, prefix){
+  const container = document.getElementById(containerId);
+  items.forEach((text, idx) => {
+    const key = prefix + "_" + idx;
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.innerHTML = `
+      <div class="item-text">${text}</div>
+      <div class="scale" data-key="${key}">
+        ${[1,2,3,4,5].map(v => `
+          <button type="button" data-v="${v}">
+            <span class="dot"></span>
+            <span class="num">${v}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="scale-caption"><span>${scaleLabels.min}</span><span>${scaleLabels.max}</span></div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+buildItems('blsItems', blsItems, 'bls');
+buildItems('osceItems', osceItems, 'osce');
+buildItems('osceStationItems', osceStationItems, 'station');
+buildItems('commonTestItems', commonTestItems, 'common');
+
+document.querySelectorAll('.scale').forEach(scale => {
+  const key = scale.dataset.key;
+  scale.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    scale.querySelectorAll('button').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    responses[key] = btn.dataset.v;
+    document.getElementById('formError').classList.remove('show');
+  });
+});
+
+document.getElementById('roleChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('#roleChips .chip').forEach(c => c.classList.remove('sel'));
+  chip.classList.add('sel');
+  selectedRole = chip.dataset.v;
+  document.getElementById('formError').classList.remove('show');
+});
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+const totalItems = blsItems.length + osceItems.length + osceStationItems.length + commonTestItems.length;
+
+document.getElementById('surveyForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const responseDate = document.getElementById('responseDate').value;
+
+  if(!selectedRole){
+    document.getElementById('formError').textContent = "กรุณาเลือกตำแหน่งของท่าน";
+    document.getElementById('formError').classList.add('show');
+    document.getElementById('roleChips').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  if(!responseDate){
+    document.getElementById('formError').textContent = "กรุณาเลือกวันที่ตอบแบบสอบถาม";
+    document.getElementById('formError').classList.add('show');
+    return;
+  }
+
+  if(Object.keys(responses).length < totalItems){
+    document.getElementById('formError').textContent = "กรุณาให้คะแนนทุกหัวข้อให้ครบถ้วน";
+    document.getElementById('formError').classList.add('show');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = "กำลังส่งข้อมูล...";
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    responseDate: responseDate,
+    role: selectedRole,
+    department: document.getElementById('department').value.trim(),
+    fbOther: document.getElementById('fbOther').value.trim(),
+  };
+  blsItems.forEach((_, i) => payload["bls_" + (i+1)] = responses["bls_" + i]);
+  osceItems.forEach((_, i) => payload["osce_" + (i+1)] = responses["osce_" + i]);
+  osceStationItems.forEach((_, i) => payload["station_" + (i+1)] = responses["station_" + i]);
+  commonTestItems.forEach((_, i) => payload["common_" + (i+1)] = responses["common_" + i]);
+
+  const formBody = Object.keys(payload)
+    .map(k => encodeURIComponent(k) + "=" + encodeURIComponent(payload[k] ?? ""))
+    .join("&");
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formBody,
+  })
+  .then(() => {
+    document.getElementById('formContent').classList.add('hide');
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({top:0, behavior:'smooth'});
+  })
+  .catch(() => {
+    showToast("เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "ส่งแบบสอบถาม";
+  });
+});
+</script>
+
+</body>
+</html>
